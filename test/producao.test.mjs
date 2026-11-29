@@ -342,10 +342,26 @@ test('D24: os campos do corpo que não podem sair não chegam ao estado.json do 
   assert.equal(visao.linhas[3].verificado_em, '2026-11-25T14:00:00.000Z');
 });
 
-test('D24: banco fora com 503 e o corpo do contrato: a linha banco fora e o geral fora; o app e o satélite seguem ok', async () => {
+test('D26: banco fora com 503 e o corpo do contrato: o app e o banco fora, o geral fora; o login e o satélite seguem ok', async () => {
   const r = await checarNaRota(503, contrato({ estado: 'fora', banco: 'fora' }));
   assert.equal(r.chamadas.length, 2, 'a nova tentativa de D3');
-  assert.deepEqual(r.linhas, { app: 'ok', login: 'ok', banco: 'fora', satelite: 'ok' });
+  assert.deepEqual(r.linhas, { app: 'fora', login: 'ok', banco: 'fora', satelite: 'ok' });
   assert.equal(r.geral, 'fora');
   assert.equal(r.estado.linhas.banco.fora_seguidas, 1);
+});
+
+test('D26: estado fora com todos os componentes ok: app fora e geral fora', async () => {
+  for (const status of [503, 200]) {
+    const r = await checarNaRota(status, contrato({ estado: 'fora' }));
+    assert.deepEqual(r.linhas, { app: 'fora', login: 'ok', banco: 'ok', satelite: 'ok' }, String(status));
+    assert.equal(r.geral, 'fora', String(status));
+  }
+});
+
+test('D26: 200 com tudo ok e o satélite fora (fato válido): app ok, satélite degradado, geral ok', async () => {
+  const corpo = contrato();
+  corpo.componentes.satelite = 'fora';
+  const r = await checarNaRota(200, corpo);
+  assert.deepEqual(r.linhas, { app: 'ok', login: 'ok', banco: 'ok', satelite: 'degradado' });
+  assert.equal(r.geral, 'ok');
 });

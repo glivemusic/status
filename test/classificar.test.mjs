@@ -29,9 +29,63 @@ test('corpo válido com 200: cada linha recebe o seu componente', () => {
   assert.deepEqual(r, { app: 'ok', login: 'degradado', banco: 'ok' });
 });
 
-test('corpo válido com 503 também vale', () => {
+test('D26: corpo válido com 503 e banco fora: app fora, e as linhas mostram qual caiu', () => {
   const r = classificar(resposta(503, corpo({ servidor: 'ok', login: 'ok', banco: 'fora' }, 'fora')), app, dependentes);
-  assert.deepEqual(r, { app: 'ok', login: 'ok', banco: 'fora' });
+  assert.deepEqual(r, { app: 'fora', login: 'ok', banco: 'fora' });
+});
+
+test('D26: 503 com o contrato e banco fora: app e banco fora, login e satélite com o seu valor', () => {
+  const sat = { id: 'satelite', alvo: 'app', componente: 'satelite', intervalo_s: 7200 };
+  const texto = JSON.stringify({
+    sistema: 'agronomy-center',
+    estado: 'fora',
+    verificado_em: '2026-11-23T21:00:00Z',
+    componentes: { servidor: 'ok', login: 'degradado', banco: 'fora', satelite: 'ok' },
+    satelite: { verificado_em: '2026-11-23T20:00:00Z', idade_s: 3600 },
+  });
+  const r = classificar(resposta(503, texto), app, [...dependentes, sat]);
+  assert.deepEqual(r, { app: 'fora', login: 'degradado', banco: 'fora', satelite: 'ok' });
+});
+
+test('D26: 200 com login degradado (estado degradado): app e login degradados', () => {
+  const r = classificar(resposta(200, corpo({ servidor: 'ok', login: 'degradado', banco: 'ok' }, 'degradado')), app, dependentes);
+  assert.deepEqual(r, { app: 'degradado', login: 'degradado', banco: 'ok' });
+});
+
+test('D26: o app vale o pior entre o estado e o servidor', () => {
+  const cenario = (servidor, estado) =>
+    classificar(resposta(200, corpo({ servidor, login: 'ok', banco: 'ok' }, estado)), app, dependentes).app;
+  assert.equal(cenario('ok', 'fora'), 'fora');
+  assert.equal(cenario('ok', 'degradado'), 'degradado');
+  assert.equal(cenario('degradado', 'ok'), 'degradado');
+  assert.equal(cenario('fora', 'ok'), 'fora');
+  assert.equal(cenario('degradado', 'fora'), 'fora');
+  assert.equal(cenario('ok', 'ok'), 'ok');
+  // Servidor ausente: vale só o estado.
+  const semServidor = (estado) => classificar(resposta(200, corpo({ login: 'ok', banco: 'ok' }, estado)), app, dependentes).app;
+  assert.equal(semServidor('degradado'), 'degradado');
+  assert.equal(semServidor('ok'), 'ok');
+});
+
+test('D26: 503 válido com estado ok (fora do contrato do app) deixa o app fora', () => {
+  const r = classificar(resposta(503, corpo({ servidor: 'ok', login: 'ok', banco: 'ok' }, 'ok')), app, dependentes);
+  assert.deepEqual(r, { app: 'fora', login: 'ok', banco: 'ok' });
+});
+
+test('D26: lentidão acima de 5 s com tudo ok continua dando degradado', () => {
+  const r = classificar(resposta(200, corpo({ servidor: 'ok', login: 'ok', banco: 'ok' }), 6000), app, dependentes);
+  assert.equal(r.app, 'degradado');
+});
+
+test('D26: lentidão com o app já fora continua fora, não degradado', () => {
+  const tudo = { servidor: 'ok', login: 'ok', banco: 'ok' };
+  assert.equal(classificar(resposta(200, corpo(tudo, 'fora'), 6000), app, dependentes).app, 'fora');
+  assert.equal(classificar(resposta(503, corpo(tudo, 'fora'), 6000), app, dependentes).app, 'fora');
+});
+
+test('D26: 200 com tudo ok: app ok', () => {
+  const r = classificar(resposta(200, corpo({ servidor: 'ok', login: 'ok', banco: 'ok' })), app, dependentes);
+  assert.deepEqual(r, { app: 'ok', login: 'ok', banco: 'ok' });
 });
 
 test('sem corpo válido: app fora, as que dependem do corpo sem dado', () => {
@@ -54,8 +108,9 @@ test('sem corpo válido: app fora, as que dependem do corpo sem dado', () => {
 test('componente ausente vira sem dado', () => {
   const r = classificar(resposta(200, corpo({ servidor: 'ok', login: 'ok' })), app, dependentes);
   assert.deepEqual(r, { app: 'ok', login: 'ok', banco: 'sem_dado' });
+  // D26: sem o servidor, o app vale o `estado` da rota.
   const semServidor = classificar(resposta(200, corpo({ login: 'ok', banco: 'ok' })), app, dependentes);
-  assert.equal(semServidor.app, 'sem_dado');
+  assert.equal(semServidor.app, 'ok');
 });
 
 test('lentidão: mais de 5 s rebaixa app de ok para degradado; 5 s exatos não', () => {
@@ -107,14 +162,16 @@ test('nova tentativa que confirma a falha', async () => {
   assert.equal(f.chamadas.length, 2);
 });
 
-test('componente fora também pede a nova tentativa', async () => {
+test('componente fora também pede a nova tentativa, e vale a 2ª chamada', async () => {
+  // D26: 200 com estado ok e só o banco fora: o app sai ok, mas o componente fora pede a nova tentativa.
   const f = falso([
-    { status: 503, corpo: corpo({ servidor: 'ok', login: 'fora', banco: 'ok' }, 'fora') },
-    { status: 503, corpo: corpo({ servidor: 'ok', login: 'fora', banco: 'ok' }, 'fora') },
+    { status: 200, corpo: corpo({ servidor: 'ok', login: 'ok', banco: 'fora' }, 'ok') },
+    { status: 200, corpo: corpo({ servidor: 'ok', login: 'ok', banco: 'ok' }, 'ok') },
   ]);
   const { resultados: r } = await checarAlvo(app, dependentes, f);
-  assert.equal(r.login, 'fora');
+  assert.deepEqual(r, { app: 'ok', login: 'ok', banco: 'ok' });
   assert.equal(f.chamadas.length, 2);
+  assert.deepEqual(f.esperas, [20000]);
 });
 
 test('sem fora, não há nova tentativa; a lentidão vem do relógio', async () => {
