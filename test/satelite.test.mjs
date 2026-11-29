@@ -69,8 +69,18 @@ test('classificar: resposta antiga, sem os campos, continua válida; só o saté
   }
 });
 
-test('classificar: componentes.satelite «fora» ou inválido torna só a linha sem dado, sem invalidar o corpo', () => {
-  for (const valor of ['fora', 'talvez', null, 3]) {
+test('D26: componentes.satelite «fora» (com fato válido) vale degradado na linha; o app não muda', () => {
+  const r = classificar(resposta(corpo({ sat: 'fora', fato: fato() })), app, dependentes);
+  assert.deepEqual(r, { app: 'ok', login: 'ok', banco: 'ok', satelite: 'degradado' });
+  assert.equal(linhaDoSatelite(resposta(corpo({ sat: 'fora', fato: fato(undefined, 18000) }))), 'degradado');
+  assert.equal(linhaDoSatelite(resposta(corpo({ sat: 'fora', fato: fato('ontem') }))), 'sem_dado');
+  // «fora» sem o objeto do fato, ou com o fato velho demais, continua sem dado.
+  assert.equal(linhaDoSatelite(resposta(corpo({ sat: 'fora' }))), 'sem_dado');
+  assert.equal(linhaDoSatelite(resposta(corpo({ sat: 'fora', fato: fato(undefined, 18001) }))), 'sem_dado');
+});
+
+test('classificar: componentes.satelite inválido torna só a linha sem dado, sem invalidar o corpo', () => {
+  for (const valor of ['talvez', null, 3]) {
     const r = classificar(resposta(corpo({ sat: valor, fato: fato() })), app, dependentes);
     assert.deepEqual(r, { app: 'ok', login: 'ok', banco: 'ok', satelite: 'sem_dado' }, String(valor));
   }
@@ -292,14 +302,25 @@ test('1 fato ok fecha, com o fim no verificado_em do fato bom; a leitura repetid
   assert.deepEqual(saidas.map((s) => s.publicar), [true, true, false, true, false]);
 });
 
-test('nunca fora: nem com corpo inválido, nem com componentes.satelite «fora», nem em série longa', async () => {
-  const ruins = await rodar(['rede', 'rede', 'rede', { sat: 'fora', fato: fato(F.a) }, { sat: 'fora', fato: fato(F.b) }]);
+test('nunca fora: nem com corpo inválido, nem com componentes.satelite «fora» (D26: degradado), nem em série longa', async () => {
+  const ruins = await rodar(['rede', 'rede', 'rede']);
   assert.equal(ruins.estado.linhas.satelite.estado, 'sem_dado');
   assert.equal(ruins.estado.linhas.satelite.fora_seguidas, 0);
   assert.equal(doSatelite(ruins.incidentes).length, 0);
   assert.equal(ruins.dias.satelite, undefined, 'sem fato, nenhum dia');
   // O app, sim, abriu o seu incidente «fora».
   assert.ok(ruins.incidentes.some((i) => i.linhas.includes('app') && i.tipo === 'fora'));
+
+  // D26: 2 fatos distintos com o satélite «fora» abrem incidente «degradado» na linha; o app não muda.
+  const sat = await rodar([{ sat: 'fora', fato: fato(F.a) }, { sat: 'fora', fato: fato(F.b) }]);
+  assert.equal(sat.estado.linhas.satelite.estado, 'degradado');
+  assert.equal(sat.estado.linhas.satelite.fora_seguidas, 0);
+  const abertos = doSatelite(sat.incidentes);
+  assert.equal(abertos.length, 1);
+  assert.equal(abertos[0].tipo, 'degradado');
+  assert.equal(sat.estado.linhas.app.estado, 'ok');
+  assert.ok(sat.incidentes.every((i) => !i.linhas.includes('app')));
+  assert.equal(sat.dias.satelite['2026-11-23'].fora, 0);
 
   const longa = await rodar([
     ['degradado', F.a],
