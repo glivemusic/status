@@ -4,7 +4,7 @@
       "estado": "ok",
       "fora_seguidas": 0,
       "degradadas_seguidas": 0,
-      "boas_seguidas": 2983,
+      "boas_seguidas": 2984,
       "serie_inicio": "2026-11-24T01:52:23.086Z",
       "incidente": null
     },
@@ -12,7 +12,7 @@
       "estado": "ok",
       "fora_seguidas": 0,
       "degradadas_seguidas": 0,
-      "boas_seguidas": 2673,
+      "boas_seguidas": 2674,
       "serie_inicio": "2026-11-25T17:23:18.004Z",
       "incidente": null
     },
@@ -20,7 +20,7 @@
       "estado": "ok",
       "fora_seguidas": 0,
       "degradadas_seguidas": 0,
-      "boas_seguidas": 2673,
+      "boas_seguidas": 2674,
       "serie_inicio": "2026-11-25T17:23:18.004Z",
       "incidente": null
     },
@@ -28,17 +28,17 @@
       "estado": "ok",
       "fora_seguidas": 0,
       "degradadas_seguidas": 0,
-      "boas_seguidas": 118,
+      "boas_seguidas": 119,
       "serie_inicio": "2026-11-25T17:18:15.000Z",
       "incidente": null,
-      "verificado_em": "2026-12-05T01:33:11.000Z",
+      "verificado_em": "2026-12-05T03:34:12.000Z",
       "estado_do_fato": "ok"
     }
   },
-  "verificado_em": "2026-12-05T03:34:11.838Z",
+  "verificado_em": "2026-12-05T03:39:13.665Z",
   "publicado_em": "2026-12-05T03:29:08.579Z",
   "encadeados": {
     "dia": "2026-12-05",
-    "n": 7
+    "n": 8
   }
 }

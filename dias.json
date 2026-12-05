@@ -85,8 +85,8 @@
       "minutos_fora": 0
     },
     "2026-12-05": {
-      "feitas": 7,
-      "ok": 7,
+      "feitas": 8,
+      "ok": 8,
       "degradado": 0,
       "fora": 0,
       "minutos_fora": 0
@@ -164,8 +164,8 @@
       "minutos_fora": 0
     },
     "2026-12-05": {
-      "feitas": 7,
-      "ok": 7,
+      "feitas": 8,
+      "ok": 8,
       "degradado": 0,
       "fora": 0,
       "minutos_fora": 0
@@ -243,8 +243,8 @@
       "minutos_fora": 0
     },
     "2026-12-05": {
-      "feitas": 7,
-      "ok": 7,
+      "feitas": 8,
+      "ok": 8,
       "degradado": 0,
       "fora": 0,
       "minutos_fora": 0
@@ -317,6 +317,13 @@
     "2026-12-04": {
       "feitas": 11,
       "ok": 11,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-05": {
+      "feitas": 1,
+      "ok": 1,
       "degradado": 0,
       "fora": 0,
       "minutos_fora": 0
