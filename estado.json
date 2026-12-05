@@ -1,0 +1,44 @@
+{
+  "linhas": {
+    "app": {
+      "estado": "ok",
+      "fora_seguidas": 0,
+      "degradadas_seguidas": 0,
+      "boas_seguidas": 2977,
+      "serie_inicio": "2026-11-24T01:52:23.086Z",
+      "incidente": null
+    },
+    "login": {
+      "estado": "ok",
+      "fora_seguidas": 0,
+      "degradadas_seguidas": 0,
+      "boas_seguidas": 2667,
+      "serie_inicio": "2026-11-25T17:23:18.004Z",
+      "incidente": null
+    },
+    "banco": {
+      "estado": "ok",
+      "fora_seguidas": 0,
+      "degradadas_seguidas": 0,
+      "boas_seguidas": 2667,
+      "serie_inicio": "2026-11-25T17:23:18.004Z",
+      "incidente": null
+    },
+    "satelite": {
+      "estado": "ok",
+      "fora_seguidas": 0,
+      "degradadas_seguidas": 0,
+      "boas_seguidas": 118,
+      "serie_inicio": "2026-11-25T17:18:15.000Z",
+      "incidente": null,
+      "verificado_em": "2026-12-05T01:33:11.000Z",
+      "estado_do_fato": "ok"
+    }
+  },
+  "verificado_em": "2026-12-05T03:03:56.863Z",
+  "publicado_em": "2026-12-05T02:58:55.225Z",
+  "encadeados": {
+    "dia": "2026-12-05",
+    "n": 1
+  }
+}
