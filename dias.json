@@ -1,0 +1,500 @@
+{
+  "app": {
+    "2026-11-23": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-24": {
+      "feitas": 159,
+      "ok": 159,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-25": {
+      "feitas": 263,
+      "ok": 263,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-26": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-27": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-28": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-29": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-30": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-01": {
+      "feitas": 282,
+      "ok": 282,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-02": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-03": {
+      "feitas": 280,
+      "ok": 280,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-04": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-05": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-06": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-07": {
+      "feitas": 193,
+      "ok": 193,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-08": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-09": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-10": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-11": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-12": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    }
+  },
+  "login": {
+    "2026-11-25": {
+      "feitas": 113,
+      "ok": 113,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-26": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-27": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-28": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-29": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-30": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-01": {
+      "feitas": 282,
+      "ok": 282,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-02": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-03": {
+      "feitas": 280,
+      "ok": 280,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-04": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-05": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-06": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-07": {
+      "feitas": 193,
+      "ok": 193,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-08": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-09": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-10": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-11": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-12": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    }
+  },
+  "banco": {
+    "2026-11-25": {
+      "feitas": 113,
+      "ok": 113,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-26": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-27": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-28": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-29": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-30": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-01": {
+      "feitas": 282,
+      "ok": 282,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-02": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-03": {
+      "feitas": 280,
+      "ok": 280,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-04": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-05": {
+      "feitas": 285,
+      "ok": 285,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-06": {
+      "feitas": 284,
+      "ok": 284,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-07": {
+      "feitas": 193,
+      "ok": 193,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-08": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-09": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-10": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-11": {
+      "feitas": 2,
+      "ok": 2,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-12": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    }
+  },
+  "satelite": {
+    "2026-11-25": {
+      "feitas": 6,
+      "ok": 6,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-26": {
+      "feitas": 13,
+      "ok": 13,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-27": {
+      "feitas": 12,
+      "ok": 12,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-28": {
+      "feitas": 12,
+      "ok": 12,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-29": {
+      "feitas": 12,
+      "ok": 12,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-11-30": {
+      "feitas": 12,
+      "ok": 12,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-01": {
+      "feitas": 13,
+      "ok": 13,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-02": {
+      "feitas": 13,
+      "ok": 13,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-03": {
+      "feitas": 14,
+      "ok": 14,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-04": {
+      "feitas": 11,
+      "ok": 11,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-05": {
+      "feitas": 13,
+      "ok": 13,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-06": {
+      "feitas": 12,
+      "ok": 12,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-07": {
+      "feitas": 8,
+      "ok": 8,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    },
+    "2026-12-08": {
+      "feitas": 1,
+      "ok": 1,
+      "degradado": 0,
+      "fora": 0,
+      "minutos_fora": 0
+    }
+  }
+}
